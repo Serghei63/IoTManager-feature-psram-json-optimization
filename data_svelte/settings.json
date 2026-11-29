@@ -1,6 +1,6 @@
 {
-    "name": "ESPs3_modbus",
-    "apssid": "ESP_modbus",
+    "name": "ESPs3_radio",
+    "apssid": "ESP_radio",
     "appass": "",
     "routerssid": "mega",
     "routerpass": "11111111",

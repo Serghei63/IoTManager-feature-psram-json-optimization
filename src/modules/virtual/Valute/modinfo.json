@@ -2,21 +2,27 @@
   "menuSection": "virtual_elements",
 
   "configItem": [
-    {
-      "global": 0,
-      "name": "Курс валют",
-      "type": "Reading",
-      "subtype": "Kurs",
-      "id": "kurs",
-      "needSave": 0,
-      "widget": "anydataDef",
-      "page": "Курс",
-      "descr": "Доллар",
-      "int": 1,
-      "param": "USD",
-      "val": "..."
-    }
-  ],
+          {
+            "global": 0,
+            "name": "Курс валют",
+            "type": "Reading",
+            "subtype": "Kurs",
+            "id": "kurs",
+            "needSave": 0,
+            "widget": "anydataDef",
+            "page": "Курс",
+            "descr": "Доллар",
+            "int": 1,
+            "param": "USD",
+            "val": "...",
+            "order": 1,
+            "options": {
+                "global": [0, 1],
+                "needSave": [0, 1],
+                "param": ["USD", "EUR", "GBP"]
+            }
+          }
+        ],
 
   "about": {
     "authorName": "Serghei Crasnicov",
@@ -24,7 +30,7 @@
     "authorGit": "https://github.com/Serghei63",
     "specialThanks": "@avaks",
     "moduleName": "Valute",
-    "moduleVersion": "0.0",
+    "moduleVersion": "1.0",
     "usedRam": {
       "esp32_4mb": 15,
       "esp8266_4mb": 15

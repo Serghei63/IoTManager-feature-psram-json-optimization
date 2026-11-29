@@ -25,20 +25,7 @@ class Timer : public IoTItem {
         jsonRead(parameters, "ticker", _ticker);
         jsonRead(parameters, "repeat", _repeat);
     }
-/*
-    void doByInterval() {
-        if (!_unfin && value.valD >= 0 && !_pause) {
-            if (_repeat && value.valD == 0) value.valD = _initValue;
-            value.valD--;
-            if (value.valD == 0) {
-                regEvent(value.valD, "Time's up");
-            }
-            //if (!_ticker) regEvent(getValue(), "Timer tick", false, false);  // только регистрируем изменения без генерации тиков
-        }
 
-        if (_ticker && (value.valD > 0 || _unfin) && !_pause) regEvent(value.valD, "Timer tick");
-    }
-*/
 void doByInterval() {
     // Работаем ТОЛЬКО если значение строго больше 0 и нет паузы
     if (!_unfin && value.valD > 0 && !_pause) {

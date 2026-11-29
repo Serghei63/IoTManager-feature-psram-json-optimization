@@ -15,7 +15,15 @@
       "location": "Moscow",
       "param": "temp_C",
       "round": 0,
-      "val": "..."
+      "val": "...",
+      "order": 1,
+      "options": {
+          "global": [0, 1],
+          "needSave": [0, 1],
+          "round": [0, 1, 2],
+          "param": ["temp_C", "humidity", "weatherCode", "sunrise", "sunset", "rangetempC", "temp_C_tomorrow", "rangetempC_tomorrow"],
+          "int": [1, 2, 3]
+        }
     }
   ],
   "about": {
