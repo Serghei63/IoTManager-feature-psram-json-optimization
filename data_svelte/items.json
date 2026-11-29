@@ -16,9 +16,20 @@
         "page": "Таймеры",
         "descr": "Будильник",
         "int": 1,
-        "val": "*/15 * * * * *",
+        "val": "*/60 * * * * *",
         "formatNextAlarm": "%H:%M:%S",
         "needSave": 0,
+        "order": 1,
+        "options": {
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+                0,
+                1
+            ]
+        },
         "num": 1,
         "moduleName": "Cron"
     },
@@ -53,6 +64,20 @@
         "int": 60,
         "target": "rel4",
         "needSave": 1,
+<<<<<<< HEAD
+=======
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ],
+            "needSave": [
+                0,
+                1
+            ]
+        },
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         "num": 3,
         "moduleName": "Runtime"
     },
@@ -72,11 +97,19 @@
         "needSave": 0,
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ],
@@ -84,7 +117,11 @@
                 0,
                 1
             ],
+<<<<<<< HEAD
             "repead": [
+=======
+            "repeat": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ]
@@ -101,9 +138,15 @@
         "widget": "",
         "page": "",
         "descr": "",
+<<<<<<< HEAD
         "btn-startUpdateAll": "http://192.168.11.112/iotm/esp8266_4mb/400",
         "btn-startUpdateFS": "http://192.168.11.112/iotm/esp8266_4mb/400",
         "btn-startUpdateFW": "http://192.168.11.112/iotm/esp8266_4mb/400",
+=======
+        "btn-startUpdateAll": "http://192.168.2.110/iotm/esp32s3_n16r8/400",
+        "btn-startUpdateFS": "http://192.168.2.110/iotm/esp32s3_n16r8/400",
+        "btn-startUpdateFW": "http://192.168.2.110/iotm/esp32s3_n16r8/400",
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         "order": 1,
         "options": {
             "global": [
@@ -132,11 +175,19 @@
         "round": 0,
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ],
@@ -164,11 +215,19 @@
         "val": "02:00",
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ]
@@ -190,11 +249,19 @@
         "val": "24.05.2022",
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ]
@@ -216,11 +283,19 @@
         "val": "текст",
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ]
@@ -246,11 +321,19 @@
         "round": 0,
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ],
@@ -278,11 +361,19 @@
         "val": "0",
         "order": 1,
         "options": {
+<<<<<<< HEAD
             "global": [
                 0,
                 1
             ],
             "needSave": [
+=======
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 0,
                 1
             ]
@@ -313,6 +404,37 @@
         "debounceDelay": 50,
         "fixState": 0,
         "inv": 0,
+<<<<<<< HEAD
+=======
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ],
+            "needSave": [
+                0,
+                1
+            ],
+            "execLevel": [
+                0,
+                1
+            ],
+            "pinMode": [
+                "INPUT",
+                "INPUT_PULLUP",
+                "INPUT_PULLDOWN"
+            ],
+            "fixState": [
+                0,
+                1
+            ],
+            "inv": [
+                0,
+                1
+            ]
+        },
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         "num": 12,
         "moduleName": "ButtonIn"
     },
@@ -329,6 +451,24 @@
         "int": 0,
         "inv": 0,
         "pin": 2,
+<<<<<<< HEAD
+=======
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ],
+            "needSave": [
+                0,
+                1
+            ],
+            "inv": [
+                0,
+                1
+            ]
+        },
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         "num": 13,
         "moduleName": "ButtonOut"
     },
@@ -374,6 +514,32 @@
         "receiveMsg": 1,
         "textMode": "0",
         "OTA": 0,
+<<<<<<< HEAD
+=======
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ],
+            "autos": [
+                0,
+                1
+            ],
+            "receiveMsg": [
+                0,
+                1
+            ],
+            "textMode": [
+                0,
+                1
+            ],
+            "OTA": [
+                0,
+                1
+            ]
+        },
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         "num": 15,
         "moduleName": "Telegram_v2"
     },

@@ -1,7 +1,12 @@
 {
     "iotmSettings": {
+<<<<<<< HEAD
         "name": "ESPs3_radio",
         "apssid": "ESP_radio",
+=======
+        "name": "ESPs3_Radio",
+        "apssid": "ESP_Radio",
+>>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         "appass": "",
         "wifirep_apchanel": 7,
         "wifirep_apip": "192.168.4.1",
@@ -558,6 +563,10 @@
             },
             {
                 "path": "src/modules/exec/Ftp",
+                "active": false
+            },
+            {
+                "path": "src/modules/exec/HC59543",
                 "active": false
             },
             {

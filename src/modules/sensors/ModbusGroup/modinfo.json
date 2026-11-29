@@ -18,6 +18,7 @@
             "debug": 0,
             "order": 1,
             "options": {
+                "global": [0, 1],
                 "baud": ["9600", "115200"],
                 "protocol": ["SERIAL_8N1", "SERIAL_8N2"],
                 "debug": [0, 1]
@@ -36,11 +37,7 @@
             "addr": 1,
             "func": "0x03",
             "reg": "0x0000",
-            "count": 6,
-            "order": 1,
-            "options": {
-                "global": [0, 1]
-           }
+            "count": 6
         },
         {
             "global": 0,
