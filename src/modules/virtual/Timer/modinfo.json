@@ -17,20 +17,12 @@
             "needSave": 0,
             "order": 1,
             "options": {
-<<<<<<< HEAD
-                "global": [0, 1],
-                "needSave": [0, 1],
-                "ticker": [0, 1],
-                "repead": [0, 1]
-            }
-=======
                 "needSave": [0, 1],
                 "global": [0, 1],
                 "ticker": [0, 1],
                 "repeat": [0, 1]
             }               
 
->>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         }
     ],
     "about": {

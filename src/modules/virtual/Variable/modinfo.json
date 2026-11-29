@@ -19,13 +19,8 @@
             "round": 0,
             "order": 1,
             "options": {
-<<<<<<< HEAD
-                "global": [0, 1],
-                "needSave": [0, 1],
-=======
                 "needSave": [0, 1],
                 "global": [0, 1],
->>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
                 "round": [0, 1, 2, 3]
             }
         },
@@ -43,13 +38,8 @@
             "val": "02:00",
             "order": 1,
             "options": {
-<<<<<<< HEAD
-                "global": [0, 1],
-                "needSave": [0, 1]
-=======
                 "needSave": [0, 1],
                 "global": [0, 1]
->>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
             }
         },
         {
@@ -66,15 +56,9 @@
             "val": "24.05.2022",
             "order": 1,
             "options": {
-<<<<<<< HEAD
-                "global": [0, 1],
-                "needSave": [0, 1]
-            }
-=======
                 "needSave": [0, 1],
                 "global": [0, 1]
             }            
->>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         },
         {
             "global": 0,
@@ -90,15 +74,9 @@
             "val": "текст",
             "order": 1,
             "options": {
-<<<<<<< HEAD
-                "global": [0, 1],
-                "needSave": [0, 1]
-            }
-=======
                 "needSave": [0, 1],
                 "global": [0, 1]
             }            
->>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         },
         {
             "global": 0,
@@ -118,17 +96,10 @@
             "round": 0,
             "order": 1,
             "options": {
-<<<<<<< HEAD
-                "global": [0, 1],
-                "needSave": [0, 1],
-                "round": [0, 1, 2, 3]
-            }
-=======
                 "needSave": [0, 1],
                 "global": [0, 1],
                 "round": [0, 1, 2, 3]
             }            
->>>>>>> 0bbc68bb4d7657441e1511317b444ad017304ea0
         }
     ],
     "about": {
