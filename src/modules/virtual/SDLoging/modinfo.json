@@ -10,12 +10,17 @@
       "widget": "chart2",
       "page": "Графики",
       "descr": "Температура на SD",
-      "num": 1,
       "int": 5,
       "logid": "t",
       "daysSave": 5,
       "daysShow": 0,
-      "points": 2000
+      "points": 2000,
+      "order": 1,
+      "options": {
+          "global": [0, 1],
+          "daysSave": [0, 1, 2, 3, 4, 5],
+          "daysShow": [0, 1, 2, 3, 4, 5]
+        }
     },
     {
       "global": 0,
@@ -31,7 +36,13 @@
       "logid": "t",
       "daysSave": 5,
       "daysShow": 0,
-      "points": 2000
+      "points": 2000,
+      "order": 1,
+      "options": {
+          "global": [0, 1],
+          "daysSave": [0, 1, 2, 3, 4, 5],
+          "daysShow": [0, 1, 2, 3, 4, 5]
+        }      
     }
   ],
   "about": {
