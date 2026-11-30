@@ -9,7 +9,11 @@
             "id": "lgt",
             "widget": "nil",
             "page": "",
-            "descr": ""
+            "descr": "",
+            "order": 1,
+            "options": {
+                "global": [0, 1]
+            }            
         },
         {
             "global": 0,
@@ -23,7 +27,12 @@
             "orange": 60,
             "red": 120,
             "offline": 180,
-            "round": 1
+            "round": 1,
+            "order": 1,
+            "options": {
+                "global": [0, 1],
+                "round": [0, 1, 2, 3]
+            }            
         }
     ],
     "about": {
