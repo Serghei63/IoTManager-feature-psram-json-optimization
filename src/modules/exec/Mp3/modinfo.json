@@ -25,7 +25,7 @@
         "authorGit": "https://github.com/biveraxe",
         "specialThanks": "",
         "moduleName": "Mp3",
-        "moduleVersion": "1.0",
+        "moduleVersion": "2.0",
         "usedRam": {
             "esp32_4mb": 15,
             "esp8266_4mb": 15
@@ -35,7 +35,8 @@
         "propInfo": {
             "int": "Периодичность в секундах опроса состояния плеера.",
             "pins": "Список GPIO через запятую, к которым подключен плеер.",
-            "volume": "Уровень громкости при инициализации."
+            "volume": "Уровень громкости при инициализации.",
+            "order": "Расположение виджета на карточке. Чем меньше число , тем выше положение. Допустимы отицательные числа. -10 будет выше чем 10"
         },
         "retInfo": "Содержит описание текущего статуса модуля, например, Time Out! - не может подключиться",
 "funcInfo": [
@@ -170,6 +171,9 @@
     "defActive": false,
     "usedLibs": {
         "esp32*": [
+            "dfrobot/DFRobotDFPlayerMini @ ^1.0.5"
+        ],
+        "esp32_wrover_n16r8": [
             "dfrobot/DFRobotDFPlayerMini @ ^1.0.5"
         ],
         "esp32c6_4mb": [
