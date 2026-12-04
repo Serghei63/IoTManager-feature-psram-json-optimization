@@ -28,7 +28,7 @@
             },
             {
                 "path": "src/modules/virtual/Loging",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/virtual/Loging2",
@@ -40,11 +40,11 @@
             },
             {
                 "path": "src/modules/virtual/LogingDaily",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/virtual/LogingHourly",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/virtual/Lognew2",
@@ -194,7 +194,7 @@
             },
             {
                 "path": "src/modules/sensors/Ds18b20",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/sensors/DS2401",
@@ -456,7 +456,7 @@
             },
             {
                 "path": "src/modules/exec/OpenThermMonitor",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/exec/Pcf8574",
@@ -476,7 +476,7 @@
             },
             {
                 "path": "src/modules/exec/Radio1334",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/exec/SDcard",

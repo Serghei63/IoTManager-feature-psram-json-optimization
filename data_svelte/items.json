@@ -35,7 +35,78 @@
     },
     {
         "global": 0,
-        "name": "2. Math library",
+        "name": "2. График",
+        "type": "Writing",
+        "subtype": "Loging",
+        "id": "log",
+        "widget": "chart2",
+        "page": "Графики",
+        "descr": "Температура",
+        "num": 2,
+        "int": 5,
+        "logid": "t",
+        "daysSave": 5,
+        "daysShow": 0,
+        "points": 300,
+        "moduleName": "Loging"
+    },
+    {
+        "global": 0,
+        "name": "3. График по событию",
+        "type": "Writing",
+        "subtype": "Loging",
+        "id": "log",
+        "widget": "chart2",
+        "page": "Графики",
+        "descr": "Температура",
+        "int": 0,
+        "num": 3,
+        "daysSave": 5,
+        "daysShow": 0,
+        "points": 300,
+        "moduleName": "Loging"
+    },
+    {
+        "global": 0,
+        "name": "4. График дневного расхода",
+        "type": "Writing",
+        "subtype": "LogingDaily",
+        "id": "log",
+        "widget": "chart3",
+        "page": "Графики",
+        "descr": "Температура",
+        "num": 4,
+        "int": 1,
+        "logid": "t",
+        "points": 365,
+        "telegram": 0,
+        "test": 0,
+        "btn-defvalue": 0,
+        "btn-reset": "nil",
+        "moduleName": "LogingDaily"
+    },
+    {
+        "global": 0,
+        "name": "5. График часового расхода",
+        "type": "Writing",
+        "subtype": "LogingHourly",
+        "id": "logh",
+        "widget": "chart3",
+        "page": "Графики",
+        "descr": "Расход в час",
+        "num": 5,
+        "int": 1,
+        "logid": "",
+        "points": 24,
+        "telegram": 0,
+        "test": 0,
+        "btn-defvalue": 0,
+        "btn-reset": "nil",
+        "moduleName": "LogingHourly"
+    },
+    {
+        "global": 0,
+        "name": "6. Math library",
         "type": "Reading",
         "subtype": "IoTMath",
         "id": "math",
@@ -49,12 +120,12 @@
                 1
             ]
         },
-        "num": 2,
+        "num": 6,
         "moduleName": "IoTMath"
     },
     {
         "global": 0,
-        "name": "3. Время работы",
+        "name": "7. Время работы",
         "type": "Writing",
         "subtype": "Runtime",
         "id": "runtime18",
@@ -75,12 +146,12 @@
                 1
             ]
         },
-        "num": 3,
+        "num": 7,
         "moduleName": "Runtime"
     },
     {
         "global": 0,
-        "name": "4. Таймер",
+        "name": "8. Таймер",
         "type": "Writing",
         "subtype": "Timer",
         "id": "timer",
@@ -111,12 +182,12 @@
                 1
             ]
         },
-        "num": 4,
+        "num": 8,
         "moduleName": "Timer"
     },
     {
         "global": 0,
-        "name": "5. Свой сервер обновлений",
+        "name": "9. Свой сервер обновлений",
         "type": "Reading",
         "subtype": "UpdateServer",
         "id": "UpdateServer",
@@ -133,12 +204,12 @@
                 1
             ]
         },
-        "num": 5,
+        "num": 9,
         "moduleName": "UpdateServer"
     },
     {
         "global": 0,
-        "name": "6. Окно ввода числа (переменная)",
+        "name": "10. Окно ввода числа (переменная)",
         "type": "Reading",
         "subtype": "Variable",
         "id": "value",
@@ -169,12 +240,12 @@
                 3
             ]
         },
-        "num": 6,
+        "num": 10,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "7. Окно ввода времени",
+        "name": "11. Окно ввода времени",
         "type": "Reading",
         "subtype": "Variable",
         "id": "time",
@@ -195,12 +266,12 @@
                 1
             ]
         },
-        "num": 7,
+        "num": 11,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "8. Окно ввода даты",
+        "name": "12. Окно ввода даты",
         "type": "Reading",
         "subtype": "Variable",
         "id": "time",
@@ -221,12 +292,12 @@
                 1
             ]
         },
-        "num": 8,
+        "num": 12,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "9. Окно ввода текста",
+        "name": "13. Окно ввода текста",
         "type": "Reading",
         "subtype": "Variable",
         "id": "txt",
@@ -247,12 +318,12 @@
                 1
             ]
         },
-        "num": 9,
+        "num": 13,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "10. Вывод значения",
+        "name": "14. Вывод значения",
         "type": "Reading",
         "subtype": "Variable",
         "id": "vout",
@@ -283,12 +354,12 @@
                 3
             ]
         },
-        "num": 10,
+        "num": 14,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "11. Виртуальная кнопка",
+        "name": "15. Виртуальная кнопка",
         "type": "Reading",
         "subtype": "VButton",
         "id": "vbtn",
@@ -309,18 +380,35 @@
                 1
             ]
         },
-        "num": 11,
+        "num": 15,
         "moduleName": "VButton"
     },
     {
         "header": "sensors"
     },
     {
+        "global": 0,
+        "name": "16. DS18B20 Температура",
+        "type": "Reading",
+        "subtype": "Ds18b20",
+        "id": "dstmp",
+        "widget": "anydataTmp",
+        "page": "Сенсоры",
+        "descr": "DS Температура",
+        "int": 15,
+        "pin": 2,
+        "index": 0,
+        "addr": "",
+        "round": 1,
+        "num": 16,
+        "moduleName": "Ds18b20"
+    },
+    {
         "header": "executive_devices"
     },
     {
         "global": 0,
-        "name": "12. Кнопка подключенная к пину",
+        "name": "17. Кнопка подключенная к пину",
         "type": "Writing",
         "subtype": "ButtonIn",
         "id": "btn",
@@ -363,12 +451,12 @@
                 1
             ]
         },
-        "num": 12,
+        "num": 17,
         "moduleName": "ButtonIn"
     },
     {
         "global": 0,
-        "name": "13. Управление пином",
+        "name": "18. Управление пином",
         "type": "Writing",
         "subtype": "ButtonOut",
         "needSave": 0,
@@ -394,38 +482,85 @@
                 1
             ]
         },
-        "num": 13,
+        "num": 18,
         "moduleName": "ButtonOut"
     },
     {
         "global": 0,
-        "name": "14. I2S Radio",
+        "name": "19. OpenThermMonitor",
         "type": "Reading",
-        "subtype": "Radio1334",
-        "id": "radio",
-        "needSave": 1,
+        "subtype": "OpenThermMonitor",
+        "id": "boiler",
         "widget": "anydataDef",
-        "page": "Radio",
-        "descr": "Radio",
-        "int": 1,
-        "pins": "15,16,21",
+        "page": "OpenTherm",
+        "descr": "Котел",
+        "val": "➖",
+        "LogLevel": 0,
+        "RX_pin": 5,
+        "TX_pin": 4,
+        "centralHeating": 1,
+        "hotWater": 1,
+        "centralHeating2": 0,
+        "summerMode": 0,
+        "weatherThermostat": 0,
+        "tempDHWmin": 0,
+        "tempDHWmax": 60,
+        "tempCHmin": 0,
+        "tempCHmax": 85,
+        "useOfflineMode": 0,
+        "offlineCHTemp": 40,
+        "telegram": 0,
+        "int": 60,
+        "async": 2,
+        "OTfreq": "",
         "order": 1,
         "options": {
             "global": [
                 0,
                 1
             ],
-            "needSave": [
+            "LogLevel": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "async": [
+                0,
+                1,
+                2
+            ],
+            "telegram": [
+                0,
+                1
+            ],
+            "centralHeating": [
+                0,
+                1
+            ],
+            "centralHeating2": [
+                0,
+                1
+            ],
+            "hotWater": [
+                0,
+                1
+            ],
+            "summerMode": [
+                0,
+                1
+            ],
+            "weatherThermostat": [
                 0,
                 1
             ]
         },
-        "num": 14,
-        "moduleName": "Radio1334"
+        "num": 19,
+        "moduleName": "OpenThermMonitor"
     },
     {
         "global": 0,
-        "name": "15. Телеграм-Бот v2",
+        "name": "20. Телеграм-Бот v2",
         "type": "Writing",
         "subtype": "Telegram_v2",
         "id": "tg",
@@ -462,7 +597,7 @@
                 1
             ]
         },
-        "num": 15,
+        "num": 20,
         "moduleName": "Telegram_v2"
     },
     {
