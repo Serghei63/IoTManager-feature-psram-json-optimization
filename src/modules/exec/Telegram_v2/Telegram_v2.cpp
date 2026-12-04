@@ -1,4 +1,7 @@
 #include "Global.h"
+
+#include "DebugTrace.h"
+
 #include "classes/IoTItem.h"
 #include "UpgradeFirm.h"
 // #define FB_NO_UNICODE
@@ -92,10 +95,18 @@ public:
     {
         if (_receiveMsg && isNetworkActive())
         {
+
+              {
+       bool postMsgTelegram = true;
+       jsonRead(settingsFlashJson, "debugTraceMsgTlgrm", postMsgTelegram, false);
+       sendDebugTraceAndFreeMemory(postMsgTelegram);
+   }
             _myBot->tick();
             if (fl_rollback)
             {
 #ifdef ESP32
+
+
                 _myBot->tickManual(); // Чтобы отметить сообщение прочитанным
                 if (Update.rollBack())
                 {
