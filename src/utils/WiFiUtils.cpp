@@ -86,7 +86,9 @@ void WiFiEvent(arduino_event_t *event)
 
     bool postMsgTelegram;
     if (!jsonRead(settingsFlashJson, "debugTraceMsgTlgrm", postMsgTelegram, false)) postMsgTelegram = 1;
-    sendDebugTraceAndFreeMemory(postMsgTelegram);
+
+    //Уже есть в модуле Telegram, поэтому не нужно дублировать
+    //sendDebugTraceAndFreeMemory(postMsgTelegram);
 
     // Отключаем AP при успешном подключении
     WiFi.softAPdisconnect(true);
@@ -108,7 +110,9 @@ void WiFiEvent(arduino_event_t *event)
     }
     else
     { // если попытки подключения исчерпаны, то переходим в AP
-      sendDebugTraceAndFreeMemory(false);
+
+      //Уже есть в модуле Telegram, поэтому не нужно дублировать
+      //sendDebugTraceAndFreeMemory(false);
       startAPMode();
     }
     break;

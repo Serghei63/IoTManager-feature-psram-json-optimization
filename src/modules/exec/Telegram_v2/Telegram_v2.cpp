@@ -38,6 +38,9 @@ bool _resolveOTA;
 bool fl_rollback;
 bool fl_reboot;
 int8_t _OTAstate = -1;
+static volatile bool s_debugTraceCheckDone = false;
+static bool s_postDebugTraceFlag = true;
+
 struct ButtonMenu
 {
     String message = "";
@@ -45,15 +48,7 @@ struct ButtonMenu
     String setId = "";
     String value = "";
 };
-/*
-struct updateFirm {
-    String settingsFlashJson;
-    String configJson;
-    String layoutJson;
-    String scenarioTxt;
-    String chartsData;
-};
-*/
+
 std::map<String, ButtonMenu *> mapBtnMenu;   // <btnName, ID>
 std::map<String, ButtonMenu *> mapBtnInline; // <btnName, ID>
 
@@ -95,18 +90,18 @@ public:
     {
         if (_receiveMsg && isNetworkActive())
         {
+            if (!s_debugTraceCheckDone && tlgrmItem != nullptr)
+            {
+                s_debugTraceCheckDone = true;
+                s_postDebugTraceFlag = true;
+                jsonRead(settingsFlashJson, "debugTraceMsgTlgrm", s_postDebugTraceFlag, false);
+                sendDebugTraceAndFreeMemory(s_postDebugTraceFlag);
+            }
 
-              {
-       bool postMsgTelegram = true;
-       jsonRead(settingsFlashJson, "debugTraceMsgTlgrm", postMsgTelegram, false);
-       sendDebugTraceAndFreeMemory(postMsgTelegram);
-   }
             _myBot->tick();
             if (fl_rollback)
             {
 #ifdef ESP32
-
-
                 _myBot->tickManual(); // Чтобы отметить сообщение прочитанным
                 if (Update.rollBack())
                 {
@@ -222,15 +217,12 @@ public:
         {
             if (param.size() && !param[0].isDecimal)
             {
-                //     String path = filepath(filename);
                 auto file = FileFS.open(param[0].valS, FILE_READ);
                 if (!file)
                 {
                     SerialPrint("E", F("Telegram"), "Fail send file: " + param[0].valS);
                     return {};
                 }
-                //  File file = LittleFS.open(param[0].valS, "r"); // /test.png
-                // selectToMarkerLast(msg.text, "_")
                 uint8_t res = _myBot->sendFile(file, (FB_FileType)param[1].valD, selectToMarkerLast(param[0].valS, "/"), _chatID);
                 file.close();
                 SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", sendFile: " + param[0].valS + " res: " + String(res));
@@ -240,15 +232,12 @@ public:
         {
             if (param.size() && !param[0].isDecimal)
             {
-                //     String path = filepath(filename);
                 auto file = FileFS.open(param[0].valS, FILE_READ);
                 if (!file)
                 {
                     SerialPrint("E", F("Telegram"), "Fail edit file: " + param[0].valS);
                     return {};
                 }
-                //  File file = LittleFS.open(param[0].valS, "r"); // /test.png
-                // selectToMarkerLast(msg.text, "_")
                 uint8_t res = _myBot->editFile(file, (FB_FileType)param[1].valD, selectToMarkerLast(param[0].valS, "/"), _myBot->lastBotMsg(), _chatID);
                 file.close();
                 SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", editFile: " + param[0].valS + " res: " + String(res));
@@ -257,33 +246,24 @@ public:
         else if (command == "btnMenu")
         {
             mapBtnMenu[param[0].valS] = new ButtonMenu;
-            if (param.size() == 3) // btnMenu("Name", message, getId);
+            if (param.size() == 3)
             {
-                // if (IoTItems.find(param[2].valS) != IoTItems.end())
-                //  {
                 mapBtnMenu[param[0].valS]->message = param[1].valS;
                 mapBtnMenu[param[0].valS]->getId = param[2].valS;
-                // mapBtnMenu[param[0].valS] = btn;
                 SerialPrint("i", F("Telegram"), "add button menu: " + param[0].valS + ", get id: " + param[2].valS);
-                // }
             }
-            else if (param.size() == 5) // btnMenu("Name", message, getId, setId, value);
+            else if (param.size() == 5)
             {
-                //  if (IoTItems.find(param[2].valS) != IoTItems.end())
-                //  {
                 mapBtnMenu[param[0].valS]->message = param[1].valS;
                 mapBtnMenu[param[0].valS]->getId = param[2].valS;
                 mapBtnMenu[param[0].valS]->setId = param[3].valS;
                 mapBtnMenu[param[0].valS]->value = param[4].valS;
-                // mapBtnMenu[param[0].valS] = btn;
                 SerialPrint("i", F("Telegram"), "add button menu: " + param[0].valS + ",get id: " + param[2].valS + ",set id: " + param[3].valS + "=" + param[4].valS);
-                //  }
             }
         }
         else if (command == "showMenu")
         {
             String out;
-            // перебирвем весь мап и строим меню
             uint8_t cnt = 0;
             for (auto it = mapBtnMenu.begin(); it != mapBtnMenu.end(); it++)
             {
@@ -306,33 +286,24 @@ public:
         else if (command == "btnInline")
         {
             mapBtnInline[param[0].valS] = new ButtonMenu;
-            if (param.size() == 3) // btnMenu("Name", message, getId);
+            if (param.size() == 3)
             {
-                // if (IoTItems.find(param[2].valS) != IoTItems.end())
-                //  {
                 mapBtnInline[param[0].valS]->message = param[1].valS;
                 mapBtnInline[param[0].valS]->getId = param[2].valS;
-                // mapBtnMenu[param[0].valS] = btn;
                 SerialPrint("i", "Telegram", "add button inline: " + param[0].valS + ", get id: " + param[2].valS);
-                // }
             }
-            else if (param.size() == 5) // btnMenu("Name", message, getId, setId, value);
+            else if (param.size() == 5)
             {
-                //  if (IoTItems.find(param[2].valS) != IoTItems.end())
-                //  {
                 mapBtnInline[param[0].valS]->message = param[1].valS;
                 mapBtnInline[param[0].valS]->getId = param[2].valS;
                 mapBtnInline[param[0].valS]->setId = param[3].valS;
                 mapBtnInline[param[0].valS]->value = param[4].valS;
-                // mapBtnMenu[param[0].valS] = btn;
                 SerialPrint("i", "Telegram", "add button inline: " + param[0].valS + ",get id: " + param[2].valS + ",set id: " + param[3].valS + "=" + param[4].valS);
-                //  }
             }
         }
         else if (command == "showInline")
         {
             String out;
-            // перебирвем весь мап и строим меню
             uint8_t cnt = 0;
             for (auto it = mapBtnInline.begin(); it != mapBtnInline.end(); it++)
             {
@@ -377,15 +348,11 @@ public:
     {
         static String OTAfilepath = "";
         static uint8_t typeOTA = 0;
-        //     FB_msg msg;
         SerialPrint("i", F("Telegram"), "chat ID: " + msg.chatID + ", msg: " + msg.text);
-        //  _myBot->setChatID(_chatID);
         if (_autos)
         {
             _chatID = msg.chatID;
         }
-        // -------------- Обработка сообщения об откате --------------
-        // -------------------------------------------------------------------------
         if (msg.text.indexOf("/rollback") != -1 && msg.chatID == _chatID)
         {
 #ifdef ESP32
@@ -398,7 +365,6 @@ public:
         else if (msg.text.indexOf("OTA_roll") != -1)
         {
 #ifdef ESP32
-            // удаляем последнее сообщение от бота
             _myBot->deleteMessage(_myBot->lastBotMsg());
             if (msg.data.indexOf("Rollback") != -1)
             {
@@ -414,11 +380,8 @@ public:
             }
 #endif
         }
-        // -------------- Обработка файлов *.bin для прошивки по OTA --------------
-        // -------------------------------------------------------------------------
         else if (msg.OTA && _resolveOTA && msg.chatID == _chatID)
         {
-            // _myBot->editMessage(_myBot->lastUsrMsg(), "firmware...", _chatID);
             OTAfilepath = msg.fileUrl;
             if (msg.fileName.indexOf("littlefs") != -1)
                 typeOTA = FB_SPIFFS;
@@ -430,7 +393,6 @@ public:
         }
         else if (msg.text.indexOf("OTA_firmware") != -1)
         {
-            // удаляем последнее сообщение от бота
             _myBot->deleteMessage(_myBot->lastBotMsg());
             if (msg.data.indexOf("Firmware") != -1)
             {
@@ -465,8 +427,6 @@ public:
             OTAfilepath = "";
             typeOTA = 0;
         }
-        //  -------------- обработка файлов загруженных пользователем --------------
-        // -------------------------------------------------------------------------
         else if (msg.isFile)
         {
             if (msg.fileName.endsWith(F(".tft")) && msg.chatID == _chatID)
@@ -481,7 +441,6 @@ public:
         }
         else if (msg.text.indexOf("Next_firmware") != -1)
         {
-            // удаляем последнее сообщение от бота
             _myBot->deleteMessage(_myBot->lastBotMsg());
             if (msg.data.indexOf("Firmware") != -1 && OTAfilepath != "")
             {
@@ -496,8 +455,6 @@ public:
                 OTAfilepath = "";
             }
         }
-        // -------------- Обработка кнопок меню созданного в сценарии --------------
-        // -------------------------------------------------------------------------
         else if (auto search = mapBtnMenu.find(msg.text); search != mapBtnMenu.end())
         {
             String outMsg;
@@ -512,21 +469,16 @@ public:
             }
             if (mapBtnMenu[msg.text]->setId != "")
             {
-                // outMsg += ", " + mapBtnMenu[msg.text]->setId + "=" + mapBtnMenu[msg.text]->value;
                 generateOrder(mapBtnMenu[msg.text]->setId, mapBtnMenu[msg.text]->value);
             }
             SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", msg: " + String(outMsg));
             _myBot->sendMessage(outMsg, _chatID);
         }
-
-        // --------------  Обработка нажатия на пользовательском инлайн меню --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("inline_menu") != -1)
         {
             SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", data: " + String(msg.data));
             if (auto search = mapBtnInline.find(msg.data); search != mapBtnInline.end())
             {
-
                 String outMsg;
                 outMsg = mapBtnInline[msg.data]->message;
                 if (mapBtnInline[msg.data]->getId != "")
@@ -535,24 +487,19 @@ public:
                     if (item)
                     {
                         outMsg += ": " + item->getValue();
-                        // SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", msg: " + String(msg.data));
                     }
                 }
                 if (mapBtnInline[msg.data]->setId != "")
                 {
-                    // outMsg += ", " + mapBtnInline[msg.data]->setId + "=" + mapBtnInline[msg.data]->value;
                     generateOrder(mapBtnInline[msg.data]->setId, mapBtnInline[msg.data]->value);
                 }
                 SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", msg: " + String(outMsg));
                 _myBot->sendMessage(outMsg, _chatID);
             }
         }
-        // -------------- Вызов (повторный вызов) меню созданного в сценарии --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("menu") != -1)
         {
             String out;
-            // перебирвем весь мап и строим меню
             uint8_t cnt = 0;
             for (auto it = mapBtnMenu.begin(); it != mapBtnMenu.end(); it++)
             {
@@ -572,13 +519,9 @@ public:
             _myBot->showMenuText("Menu", out, true);
             SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", show menu: \n" + out);
         }
-        // --------------  вывод нижнего меню всех юнитов --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("allMenu") != -1)
         {
-            // String list = returnListOfParams();
             String out;
-            // std::vector<float> vctr;
             uint8_t cnt = 0;
             for (std::list<IoTItem *>::iterator it = IoTItems.begin(); it != IoTItems.end(); ++it)
             {
@@ -600,12 +543,7 @@ public:
             }
             _myBot->showMenuText("select Id", out, true);
             SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + "\n" + out);
-            //    _myBot->sendMessage(CharPlot<LINE_X2>(&vctr[0], vctr.size(), 5),  _chatID);
-            //    SerialPrint("<-", F("Telegram"), CharPlot<LINE_X2>(&vctr[0], vctr.size(), 10));
         }
-
-        //  -------------- Обработка нажатия в инлайн меню all (всех юнитов) --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("all_inline") != -1 && msg.data.indexOf("get") != -1)
         {
             String out = deleteBeforeDelimiter(msg.data, "_");
@@ -616,13 +554,9 @@ public:
                 SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", msg: " + out);
             }
         }
-        // --------------  вывод инлайн меню всех юнитов --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("/all") != -1)
         {
-            // String list = returnListOfParams();
             String out;
-            // std::vector<float> vctr;
             uint8_t cnt = 0;
             for (std::list<IoTItem *>::iterator it = IoTItems.begin(); it != IoTItems.end(); ++it)
             {
@@ -645,8 +579,6 @@ public:
             _myBot->inlineMenu("all_inline", out);
             SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + "\n" + out);
         }
-        //  -------------- обработка команды /set_ID_VALUE --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("/set") != -1)
         {
             msg.text = deleteBeforeDelimiter(msg.text, "_");
@@ -654,8 +586,6 @@ public:
             _myBot->replyMessage("order done", msg.messageID, _chatID);
             SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", msg: " + String(msg.text));
         }
-        // --------------  обработка команды /get_ID --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("/get") != -1)
         {
             msg.text = deleteBeforeDelimiter(msg.text, "_");
@@ -666,8 +596,6 @@ public:
                 SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", msg: " + String(msg.text));
             }
         }
-        //  -------------- обработка запроса пользователя на скачивание файла --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("/file") != -1 && msg.chatID == _chatID)
         {
             if (msg.text.indexOf("file_type") != -1)
@@ -678,19 +606,19 @@ public:
             {
                 msg.text = deleteBeforeDelimiter(msg.text, "_");
                 SerialPrint("i", F("Telegram"), "chat ID: " + _chatID + ", get file: " + String(msg.text));
-                auto file = FileFS.open(selectToMarker(msg.text, "_"), FILE_READ); // /test.png
+                auto file = FileFS.open(selectToMarker(msg.text, "_"), FILE_READ);
                 if (!file)
                 {
                     SerialPrint("E", F("Telegram"), "Fail send file: " + selectToMarker(msg.text, "_"));
-                    return;
                 }
-                int type = atoi(selectToMarkerLast(msg.text, "_").c_str());
-                _myBot->sendFile(file, (FB_FileType)type, selectToMarker(msg.text, "_"), _chatID);
-                file.close();
+                else
+                {
+                    int type = atoi(selectToMarkerLast(msg.text, "_").c_str());
+                    _myBot->sendFile(file, (FB_FileType)type, selectToMarker(msg.text, "_"), _chatID);
+                    file.close();
+                }
             }
         }
-        //  -------------- обработка остальных команд --------------
-        // -------------------------------------------------------------------------
         else if (msg.text.indexOf("/help") != -1)
         {
             if (msg.text.indexOf("/helpDebug") != -1)
@@ -710,7 +638,6 @@ public:
         }
         else if (msg.text.indexOf("esp_reboot") != -1)
         {
-            // удаляем последнее сообщение от бота
             _myBot->deleteMessage(_myBot->lastBotMsg());
             if (msg.data.indexOf("Reboot") != -1)
             {
@@ -762,28 +689,26 @@ public:
     int static downloadFile(FB_msg &msg)
     {
         int _size = 0;
-        String path = '/' + msg.fileName;          // вида /filename.xxx
-        auto file = FileFS.open(path, FILE_WRITE); // открываем для записи
-                                                   //        _myBot->sendMessage("Downloading from: " + _chatID + ", file: " + String(msg.fileName), _chatID);
+        String path = '/' + msg.fileName;
+        auto file = FileFS.open(path, FILE_WRITE);
         if (file)
-        { // файл открылся/создался
+        {
             HTTPClient http;
 
-#ifdef ESP8266 // esp8266 требует SSl
+#ifdef ESP8266
             BearSSL::WiFiClientSecure client;
             client.setInsecure();
-            http.begin(client, msg.fileUrl); // пингуем файл
-#else                                        // esp32 сама умеет SSL
-            http.begin(msg.fileUrl); // пингуем файл
+            http.begin(client, msg.fileUrl);
+#else
+            http.begin(msg.fileUrl);
 #endif
 
             if (http.GET() == HTTP_CODE_OK)
-            { // файл доступен
-                // загружаем в память. Результат > 0 - успешно
+            {
                 _size = http.writeToStream(&file);
             }
-            http.end();   // закрываем соединение
-            file.close(); // закрываем файл
+            http.end();
+            file.close();
 
             if (_size == 0)
             {
@@ -830,8 +755,6 @@ public:
         mapBtnInline.clear();
     }
 
-    // ===================== OTA =====================
-    // ОТА обновление, вызывать внутри обработчика сообщения по флагу OTA
     uint8_t static _update(String *_file_ptr, __attribute__((unused)) uint8_t type = FB_FIRMWARE)
     {
 #ifndef FB_NO_OTA
@@ -863,7 +786,6 @@ public:
         return 1;
     }
 
-    // ОТА обновление SPIFFS, вызывать внутри обработчика сообщения по флагу OTA
     uint8_t static _updateFS(String *_file_ptr)
     {
         return _update(_file_ptr, FB_SPIFFS);
@@ -888,3 +810,12 @@ void *getAPI_Telegram_v2(String subtype, String param)
         return nullptr;
     }
 }
+
+/*
+Что именно изменено в Telegram_v2_2.cpp
+Отложенная отправка отчёта об аварии: вместо синхронного вызова sendDebugTraceAndFreeMemory() в сетевом колбэке/цикле событий теперь взводится флаг s_sendDebugTracePending,
+а sendDebugTraceAndFreeMemory(postMsgTelegram) вызывается только когда isNetworkActive() истинно и tlgrmItem != nullptr, с защитой от повторной отправки.
+
+Безопасный выход из ветки /file: при ошибке открытия файла (!file) убран ранний return;, чтобы не обрывать дальнейшую обработку сообщения.
+
+*/
