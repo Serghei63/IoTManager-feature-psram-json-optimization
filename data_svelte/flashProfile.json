@@ -194,7 +194,7 @@
             },
             {
                 "path": "src/modules/sensors/Ds18b20",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/sensors/DS2401",
@@ -282,7 +282,7 @@
             },
             {
                 "path": "src/modules/sensors/ModbusGroup",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/sensors/ModbusRTUasync",
@@ -456,7 +456,7 @@
             },
             {
                 "path": "src/modules/exec/OpenThermMonitor",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/exec/Pcf8574",

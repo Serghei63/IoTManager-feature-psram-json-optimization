@@ -1,6 +1,6 @@
 {
-    "name": "ESP16_OpenTherm",
-    "apssid": "ESP16_OpenTherm",
+    "name": "ESP16s3_Modbus",
+    "apssid": "ESP16s3_Modbus",
     "appass": "",
     "routerssid": "mega",
     "routerpass": "11111111",

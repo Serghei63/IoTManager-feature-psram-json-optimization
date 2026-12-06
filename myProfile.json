@@ -1,7 +1,7 @@
 {
     "iotmSettings": {
-        "name": "ESP16_OpenTherm",
-        "apssid": "ESP16_OpenTherm",
+        "name": "ESP16s3_Modbus",
+        "apssid": "ESP16s3_Modbus",
         "appass": "",
         "wifirep_apchanel": 7,
         "wifirep_apip": "192.168.4.1",
@@ -348,7 +348,7 @@
             },
             {
                 "path": "src/modules/sensors/Ds18b20",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/sensors/DS2401",
@@ -436,7 +436,7 @@
             },
             {
                 "path": "src/modules/sensors/ModbusGroup",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/sensors/ModbusRTUasync",
@@ -610,7 +610,7 @@
             },
             {
                 "path": "src/modules/exec/OpenThermMonitor",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/exec/Pcf8574",
