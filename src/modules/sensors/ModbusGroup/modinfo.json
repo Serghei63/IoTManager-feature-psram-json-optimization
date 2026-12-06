@@ -10,8 +10,8 @@
             "widget": "anydata",
             "page": "ModbusGroup",
             "descr": "Ошибки на шине RS-485",
-            "RX": 17,
-            "TX": 18,
+            "RX": 18,
+            "TX": 17,
             "DIR_PIN": "",
             "baud": 9600,
             "protocol": "SERIAL_8N1",
@@ -37,7 +37,11 @@
             "addr": 1,
             "func": "0x03",
             "reg": "0x0000",
-            "count": 6
+            "count": 6,
+            "order": 1,
+            "options": {
+                "func":  ["0x01", "0x02", "0x03", "0x04"]
+           }
         },
         {
             "global": 0,
