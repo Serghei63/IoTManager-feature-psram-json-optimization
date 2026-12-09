@@ -9,6 +9,7 @@
 #include "DebugTrace.h"
 #if defined(ESP32)
 #include <esp_task_wdt.h>
+#include <WiFi.h>//===============
 #endif
 #if defined(esp32s2_4mb) || defined(esp32s3_16mb)
 #include <USB.h>
@@ -206,6 +207,11 @@ void setup() {
 #else
     WiFiUtilsItit();
 #endif
+
+#if defined(ESP32)
+    WiFi.setSleep(false);               // Запрещаем Wi-Fi засыпать (убирает разрывы каждые 15-20 сек)
+    WiFi.setTxPower(WIFI_POWER_15dBm);  // Снижаем пиковую нагрузку на питание RF (лечит клоны S3 N16R8)
+#endif
 // инициализация асинхронного веб сервера и веб сокетов
 #ifdef ASYNC_WEB_SERVER
     asyncWebServerInit();
@@ -276,9 +282,9 @@ void setup() {
         },
         nullptr, true);
 
-    // ловим пинги от WS (2сек) и дисконнектим если их нет 3 раза 3сек*2прохода = 6сек
+    // ловим пинги от WS (15сек) и дисконнектим если их нет 3 раза 15 сек*2прохода = 45 сек
     ts.add(
-        PiWS, 3000, [&](void*) {
+        PiWS, 15000, [&](void*) {
             if (isNetworkActive()) {
                 for (size_t i = 0; i < WEBSOCKETS_CLIENT_MAX; i++)
                 {
