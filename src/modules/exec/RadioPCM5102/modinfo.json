@@ -1,0 +1,71 @@
+{
+    "menuSection": "executive_devices",
+    "configItem": [
+        {
+            "global": 0,
+            "name": "I2S Radio",
+            "type": "Reading",
+            "subtype": "RadioPCM5102",
+            "id": "pcm51",
+            "widget": "",
+            "page": "Radio",
+            "descr": "",
+            "int": 1,
+            "pins": "15,16,21,-1",
+            "volume": 40,
+            "order": 1,
+            "options": {
+                "global": [0, 1],
+                "needSave": [0, 1]
+            }
+
+        }
+    ],
+    "about": {
+        "authorName": "Serghei Crasnicov",
+        "authorContact": "",
+        "authorGit": "",
+        "specialThanks": "@Alternativestar",
+        "moduleName": "RadioPCM5102",
+        "moduleVersion": "0.0",
+        "usedRam": {
+            "esp32_4mb": 15,
+            "esp8266_4mb": 15
+        },
+        "title": "RadioPCM5102",
+        "moduleDesc": "Интернет-радио по интерфейсу I2S на базе цап PCM5102.",
+        "propInfo": {
+            "int": "Периодичность в секундах опроса состояния радио.",
+            "pins": "Список GPIO через запятую, к которым подключено радио.",
+            "volume": "Уровень громкости при инициализации."
+        },
+        "retInfo": "Содержит описание текущего статуса модуля, например, Time Out! - не может подключиться",
+        "funcInfo": [
+            {
+                "name": "play",
+                "descr": "Проиграть трек по URL . Пример: play(\"http://pub0201.101.ru:8000/stream/pro/aac/64/192\", \"Рок ФМ\")",
+                "params": [
+                    "URL трека", "Название Станции"
+                ]
+            },
+            {
+                "name": "stop",
+                "descr": "Остановить проигрывание трека",
+                "params": []
+            },
+            {
+                "name": "volume",
+                "descr": "Установить громкость",
+                "params": [
+                    "Значение громкости"
+                ]
+            }
+        ]
+    },
+    "defActive": false,
+    "usedLibs": {
+        "esp32s3_n16r8": [
+            "earlephilhower/ESP8266Audio @ ^1.9.7"  
+        ]
+    }
+}
