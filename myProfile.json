@@ -1,7 +1,7 @@
 {
     "iotmSettings": {
-        "name": "ESP16s3_Modbus",
-        "apssid": "ESP16s3_Modbus",
+        "name": "ESP16s3_Mcp23017",
+        "apssid": "ESP16s3_Mcp23017",
         "appass": "",
         "wifirep_apchanel": 7,
         "wifirep_apip": "192.168.4.1",
@@ -182,7 +182,7 @@
             },
             {
                 "path": "src/modules/virtual/Loging",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/Loging2",
@@ -194,11 +194,11 @@
             },
             {
                 "path": "src/modules/virtual/LogingDaily",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/LogingHourly",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/Lognew2",
@@ -436,7 +436,7 @@
             },
             {
                 "path": "src/modules/sensors/ModbusGroup",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/sensors/ModbusRTUasync",
@@ -529,6 +529,10 @@
                 "active": false
             },
             {
+                "path": "src/modules/exec/Blink",
+                "active": false
+            },
+            {
                 "path": "src/modules/exec/BrokerMQTT",
                 "active": false
             },
@@ -582,7 +586,7 @@
             },
             {
                 "path": "src/modules/exec/Mcp23017",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/exec/Mfrc522",
@@ -598,7 +602,7 @@
             },
             {
                 "path": "src/modules/exec/Multitouch",
-                "active": false
+                "active": true
             },
             {
                 "path": "src/modules/exec/MyLo_ra",
@@ -631,6 +635,10 @@
             {
                 "path": "src/modules/exec/Radio1334",
                 "active": false
+            },
+            {
+                "path": "src/modules/exec/RadioPCM5102",
+                "active": true
             },
             {
                 "path": "src/modules/exec/SDcard",

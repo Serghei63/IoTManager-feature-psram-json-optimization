@@ -1,7 +1,7 @@
 {
     "iotmSettings": {
-        "name": "ESPs3_modbus",
-        "apssid": "ESP_modbus",
+        "name": "ESP16s3_Modbus",
+        "apssid": "ESP16s3_Modbus",
         "appass": "",
         "wifirep_apchanel": 7,
         "wifirep_apip": "192.168.4.1",
@@ -529,6 +529,10 @@
                 "active": false
             },
             {
+                "path": "src/modules/exec/Blink",
+                "active": false
+            },
+            {
                 "path": "src/modules/exec/BrokerMQTT",
                 "active": false
             },
@@ -630,6 +634,10 @@
             },
             {
                 "path": "src/modules/exec/Radio1334",
+                "active": false
+            },
+            {
+                "path": "src/modules/exec/RadioPCM5102",
                 "active": false
             },
             {
