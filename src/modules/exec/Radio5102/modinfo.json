@@ -27,7 +27,7 @@
         "authorGit": "",
         "specialThanks": "@Alternativestar",
         "moduleName": "Radio5102",
-        "moduleVersion": "0.2",
+        "moduleVersion": "0.3",
         "usedRam": {
             "esp32_4mb": 15,
             "esp8266_4mb": 15
