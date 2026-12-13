@@ -60,7 +60,7 @@
             },
             {
                 "path": "src/modules/virtual/Math",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/owmWeather",
@@ -80,7 +80,7 @@
             },
             {
                 "path": "src/modules/virtual/Runtime",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/SDLoging",
@@ -448,7 +448,7 @@
             },
             {
                 "path": "src/modules/exec/Multitouch",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/exec/MyLo_ra",
@@ -483,8 +483,12 @@
                 "active": false
             },
             {
-                "path": "src/modules/exec/RadioPCM5102",
+                "path": "src/modules/exec/Radio5102",
                 "active": true
+            },
+            {
+                "path": "src/modules/exec/RadioPCM5102",
+                "active": false
             },
             {
                 "path": "src/modules/exec/SDcard",

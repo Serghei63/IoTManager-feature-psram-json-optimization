@@ -1,7 +1,7 @@
 {
     "iotmSettings": {
-        "name": "ESP16s3_Mcp23017",
-        "apssid": "ESP16s3_Mcp23017",
+        "name": "ESP16s3_pcm5102",
+        "apssid": "ESP16s3_pcm5102",
         "appass": "",
         "wifirep_apchanel": 7,
         "wifirep_apip": "192.168.4.1",
@@ -214,7 +214,7 @@
             },
             {
                 "path": "src/modules/virtual/Math",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/owmWeather",
@@ -234,7 +234,7 @@
             },
             {
                 "path": "src/modules/virtual/Runtime",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/virtual/SDLoging",
@@ -602,7 +602,7 @@
             },
             {
                 "path": "src/modules/exec/Multitouch",
-                "active": true
+                "active": false
             },
             {
                 "path": "src/modules/exec/MyLo_ra",
@@ -637,8 +637,12 @@
                 "active": false
             },
             {
-                "path": "src/modules/exec/RadioPCM5102",
+                "path": "src/modules/exec/Radio5102",
                 "active": true
+            },
+            {
+                "path": "src/modules/exec/RadioPCM5102",
+                "active": false
             },
             {
                 "path": "src/modules/exec/SDcard",

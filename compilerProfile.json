@@ -1,7 +1,7 @@
 {
     "iotmSettings": {
-        "name": "ESP16s3_Modbus",
-        "apssid": "ESP16s3_Modbus",
+        "name": "ESP16s3_pcm5102",
+        "apssid": "ESP16s3_pcm5102",
         "appass": "",
         "wifirep_apchanel": 7,
         "wifirep_apip": "192.168.4.1",
@@ -634,6 +634,10 @@
             },
             {
                 "path": "src/modules/exec/Radio1334",
+                "active": false
+            },
+            {
+                "path": "src/modules/exec/Radio5102",
                 "active": false
             },
             {

@@ -35,52 +35,7 @@
     },
     {
         "global": 0,
-        "name": "2. Math library",
-        "type": "Reading",
-        "subtype": "IoTMath",
-        "id": "math",
-        "widget": "anydataValue",
-        "page": "Математика",
-        "descr": "",
-        "order": 1,
-        "options": {
-            "global": [
-                0,
-                1
-            ]
-        },
-        "num": 2,
-        "moduleName": "IoTMath"
-    },
-    {
-        "global": 0,
-        "name": "3. Время работы",
-        "type": "Writing",
-        "subtype": "Runtime",
-        "id": "runtime18",
-        "widget": "anydataMin",
-        "page": "Статистика",
-        "descr": "Общая наработка",
-        "int": 60,
-        "target": "rel4",
-        "needSave": 1,
-        "order": 1,
-        "options": {
-            "global": [
-                0,
-                1
-            ],
-            "needSave": [
-                0,
-                1
-            ]
-        },
-        "num": 3,
-        "moduleName": "Runtime"
-    },
-    {
-        "global": 0,
-        "name": "4. Таймер",
+        "name": "2. Таймер",
         "type": "Writing",
         "subtype": "Timer",
         "id": "timer",
@@ -111,12 +66,12 @@
                 1
             ]
         },
-        "num": 4,
+        "num": 2,
         "moduleName": "Timer"
     },
     {
         "global": 0,
-        "name": "5. Свой сервер обновлений",
+        "name": "3. Свой сервер обновлений",
         "type": "Reading",
         "subtype": "UpdateServer",
         "id": "UpdateServer",
@@ -133,12 +88,12 @@
                 1
             ]
         },
-        "num": 5,
+        "num": 3,
         "moduleName": "UpdateServer"
     },
     {
         "global": 0,
-        "name": "6. Окно ввода числа (переменная)",
+        "name": "4. Окно ввода числа (переменная)",
         "type": "Reading",
         "subtype": "Variable",
         "id": "value",
@@ -169,12 +124,12 @@
                 3
             ]
         },
-        "num": 6,
+        "num": 4,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "7. Окно ввода времени",
+        "name": "5. Окно ввода времени",
         "type": "Reading",
         "subtype": "Variable",
         "id": "time",
@@ -195,12 +150,12 @@
                 1
             ]
         },
-        "num": 7,
+        "num": 5,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "8. Окно ввода даты",
+        "name": "6. Окно ввода даты",
         "type": "Reading",
         "subtype": "Variable",
         "id": "time",
@@ -221,12 +176,12 @@
                 1
             ]
         },
-        "num": 8,
+        "num": 6,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "9. Окно ввода текста",
+        "name": "7. Окно ввода текста",
         "type": "Reading",
         "subtype": "Variable",
         "id": "txt",
@@ -247,12 +202,12 @@
                 1
             ]
         },
-        "num": 9,
+        "num": 7,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "10. Вывод значения",
+        "name": "8. Вывод значения",
         "type": "Reading",
         "subtype": "Variable",
         "id": "vout",
@@ -283,12 +238,12 @@
                 3
             ]
         },
-        "num": 10,
+        "num": 8,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "11. Виртуальная кнопка",
+        "name": "9. Виртуальная кнопка",
         "type": "Reading",
         "subtype": "VButton",
         "id": "vbtn",
@@ -309,7 +264,7 @@
                 1
             ]
         },
-        "num": 11,
+        "num": 9,
         "moduleName": "VButton"
     },
     {
@@ -320,7 +275,7 @@
     },
     {
         "global": 0,
-        "name": "12. Кнопка подключенная к пину",
+        "name": "10. Кнопка подключенная к пину",
         "type": "Writing",
         "subtype": "ButtonIn",
         "id": "btn",
@@ -363,12 +318,12 @@
                 1
             ]
         },
-        "num": 12,
+        "num": 10,
         "moduleName": "ButtonIn"
     },
     {
         "global": 0,
-        "name": "13. Управление пином",
+        "name": "11. Управление пином",
         "type": "Writing",
         "subtype": "ButtonOut",
         "needSave": 0,
@@ -394,12 +349,12 @@
                 1
             ]
         },
-        "num": 13,
+        "num": 11,
         "moduleName": "ButtonOut"
     },
     {
         "global": 0,
-        "name": "14. Расширитель портов Mcp23017",
+        "name": "12. Расширитель портов Mcp23017",
         "type": "Reading",
         "subtype": "Mcp23017",
         "id": "Mcp",
@@ -432,34 +387,15 @@
                 4
             ]
         },
-        "num": 14,
+        "num": 12,
         "moduleName": "Mcp23017"
     },
     {
         "global": 0,
-        "name": "15. Сенсорная кнопка",
-        "type": "Writing",
-        "subtype": "Multitouch",
-        "id": "impulse",
-        "widget": "anydataDef",
-        "page": "Кнопки",
-        "descr": "Количество нажатий",
-        "needSave": 0,
-        "int": 300,
-        "inv": 1,
-        "pin": 16,
-        "pinMode": "INPUT",
-        "debounceDelay": 50,
-        "PWMDelay": 500,
-        "num": 15,
-        "moduleName": "Multitouch"
-    },
-    {
-        "global": 0,
-        "name": "16. I2S Radio",
+        "name": "13. I2S Radio",
         "type": "Reading",
-        "subtype": "RadioPCM5102",
-        "id": "pcm51",
+        "subtype": "Radio5102",
+        "id": "pcm",
         "widget": "",
         "page": "Radio",
         "descr": "",
@@ -477,12 +413,12 @@
                 1
             ]
         },
-        "num": 16,
-        "moduleName": "RadioPCM5102"
+        "num": 13,
+        "moduleName": "Radio5102"
     },
     {
         "global": 0,
-        "name": "17. Телеграм-Бот v2",
+        "name": "14. Телеграм-Бот v2",
         "type": "Writing",
         "subtype": "Telegram_v2",
         "id": "tg",
@@ -519,7 +455,7 @@
                 1
             ]
         },
-        "num": 17,
+        "num": 14,
         "moduleName": "Telegram_v2"
     },
     {
