@@ -1,6 +1,6 @@
 {
-    "name": "ESP16s3_Modbus",
-    "apssid": "ESP16s3_Modbus",
+    "name": "ESP16s3_Mcp23017",
+    "apssid": "ESP16s3_Mcp23017",
     "appass": "",
     "routerssid": "mega",
     "routerpass": "11111111",
