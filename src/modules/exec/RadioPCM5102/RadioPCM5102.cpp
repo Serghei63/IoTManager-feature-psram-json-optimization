@@ -307,45 +307,45 @@ private:
             if (_decoder != nullptr) {
                 _codec = targetCodec;
         return true;
+        }
+        return false;
     }
-    return false;
-}
     void destroyDecoderLocked() {
-if (_decoder != nullptr) {
-if (_decoderStarted) {
-_decoder->stop();
-_decoderStarted = false;
-}
-delete _decoder;
-_decoder = nullptr;
-_codec = CodecType::None;
-}
-}
-    bool allocateBuffer() {
-static constexpr size_t PSRAM_BUFF_SIZE = 512 * 1024;
-static constexpr size_t DRAM_BUFF_SIZE  = 64 * 1024;
-#if defined(BOARD_HAS_PSRAM) || defined(CONFIG_SPIRAM_SUPPORT)
-if (psramFound()) {
-_psramBuf = (uint8_t*)heap_caps_malloc(PSRAM_BUFF_SIZE, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-if (_psramBuf) {
-_buff = new AudioFileSourceBuffer(_file, _psramBuf, PSRAM_BUFF_SIZE);
-Serial.println("[PCM5102 Task] 512 KB stream buffer allocated in PSRAM");
-return (_buff != nullptr);
-}
-}
-#endif
+        if (_decoder != nullptr) {
+        if (_decoderStarted) {
+            _decoder->stop();
+            _decoderStarted = false;
+    }
+        delete _decoder;
+            _decoder = nullptr;
+            _codec = CodecType::None;
+        }
+    }
+        bool allocateBuffer() {
+        static constexpr size_t PSRAM_BUFF_SIZE = 512 * 1024;
+        static constexpr size_t DRAM_BUFF_SIZE  = 64 * 1024;
+    #if defined(BOARD_HAS_PSRAM) || defined(CONFIG_SPIRAM_SUPPORT)
+        if (psramFound()) {
+        _psramBuf = (uint8_t*)heap_caps_malloc(PSRAM_BUFF_SIZE, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (_psramBuf) {
+        _buff = new AudioFileSourceBuffer(_file, _psramBuf, PSRAM_BUFF_SIZE);
+            Serial.println("[PCM5102 Task] 512 KB stream buffer allocated in PSRAM");
+        return (_buff != nullptr);
+        }
+    }
+    #endif
 _buff = new AudioFileSourceBuffer(_file, DRAM_BUFF_SIZE);
 Serial.println("[PCM5102 Task] 64 KB buffer allocated in DRAM");
 return (_buff != nullptr);
 }
-void waitBufferPrefill(uint32_t minBytes = 2048, uint32_t timeoutMs = 1500) {
-if (!_buff) return;
-uint32_t start = millis();
-while (_taskRunning && _buff->isOpen() && _buff->getSize() < minBytes && (millis() - start) < timeoutMs) {
-_buff->loop();
-vTaskDelay(pdMS_TO_TICKS(50));
-}
-}
+    void waitBufferPrefill(uint32_t minBytes = 2048, uint32_t timeoutMs = 1500) {
+        if (!_buff) return;
+            uint32_t start = millis();
+        while (_taskRunning && _buff->isOpen() && _buff->getSize() < minBytes && (millis() - start) < timeoutMs) {
+            _buff->loop();
+            vTaskDelay(pdMS_TO_TICKS(50));
+        }
+    }
     void stopAudioPipelineLocked(bool releaseDecoder = false) {
 setMute(true); // Глушим ЦАП перед остановкой I2S, чтобы избежать щелчка
 _isPlaying = false;
@@ -447,7 +447,7 @@ scheduleRetryWithBackoff();
 }
 }
 static void radioWorker(void* pvParameters) {
-RadioPCM5102* instance = static_cast<RadioPCM5102*>(pvParameters);
+    RadioPCM5102* instance = static_cast<RadioPCM5102*>(pvParameters);
 esp_task_wdt_delete(NULL);
 vTaskDelay(pdMS_TO_TICKS(200));
 while (instance->_taskRunning) {
@@ -502,16 +502,17 @@ xSemaphoreGive(instance->_taskExitedSem);
 }
 vTaskDelete(nullptr);
 }
-public:
-RadioPCM5102(String parameters) : IoTItem(parameters) {
-_pipelineMutex = xSemaphoreCreateMutex();
-_taskExitedSem = xSemaphoreCreateBinary();
-String pins;
-if (jsonRead(parameters, "pins", pins) && pins.length() > 0) {
-_wclk = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 0), 15);
-_dout = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 1), 16);
-_bclk = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 2), 21);
-_xsmt = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 3), -1);
+    public:
+    
+    RadioPCM5102(String parameters) : IoTItem(parameters) {
+        _pipelineMutex = xSemaphoreCreateMutex();
+        _taskExitedSem = xSemaphoreCreateBinary();
+    String pins;
+        if (jsonRead(parameters, "pins", pins) && pins.length() > 0) {
+            _wclk = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 0), 15);
+            _dout = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 1), 16);
+            _bclk = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 2), 21);
+            _xsmt = parsePinOrDefault(selectFromMarkerToMarker(pins, ",", 3), -1);
 }
 if (_xsmt >= 0) {
 pinMode(_xsmt, OUTPUT);
@@ -519,39 +520,39 @@ setMute(true);
 }
 jsonRead(parameters, "volume", _volume);
 xTaskCreatePinnedToCore(
-RadioPCM5102::radioWorker,
-"PCM5102RadioTask",
-8192,
-this,
-12,
-&_radioTaskHandle,
-0
-);
+    RadioPCM5102::radioWorker,
+        "PCM5102RadioTask",
+        8192,
+        this,
+        12,
+        &_radioTaskHandle,
+        0
+    );
 }
-~RadioPCM5102() {
-_taskRunning = false;
-requestStop();
-if (_taskExitedSem && _radioTaskHandle) {
-xSemaphoreTake(_taskExitedSem, pdMS_TO_TICKS(2000));
-}
-lockPipeline();
-destroyDecoderLocked();
-unlockPipeline();
-if (_pipelineMutex) {
-vSemaphoreDelete(_pipelineMutex);
-_pipelineMutex = nullptr;
-}
-if (_taskExitedSem) {
-vSemaphoreDelete(_taskExitedSem);
-_taskExitedSem = nullptr;
-}
-_radioTaskHandle = nullptr;
-}
-void loop() override {
-IoTItem::loop();
-publishMainPendingIfAny();
-publishTrackInMainLoop();
-}
+    ~RadioPCM5102() {
+        _taskRunning = false;
+        requestStop();
+        if (_taskExitedSem && _radioTaskHandle) {
+            xSemaphoreTake(_taskExitedSem, pdMS_TO_TICKS(2000));
+        }
+            lockPipeline();
+            destroyDecoderLocked();
+            unlockPipeline();
+        if (_pipelineMutex) {
+            vSemaphoreDelete(_pipelineMutex);
+            _pipelineMutex = nullptr;
+        }
+        if (_taskExitedSem) {
+            vSemaphoreDelete(_taskExitedSem);
+            _taskExitedSem = nullptr;
+        }
+        _radioTaskHandle = nullptr;
+    }
+    void loop() override {
+        IoTItem::loop();
+        publishMainPendingIfAny();
+        publishTrackInMainLoop();
+    }
     void doByInterval() override {}
 
     void onModuleOrder(String &key, String &value) override {
@@ -571,8 +572,6 @@ publishTrackInMainLoop();
     }
     
 
-
-//===============================
     IoTValue execute(String command, std::vector<IoTValue> &param) override {
         if (command == "play") {
             String nextUrl = _url;
