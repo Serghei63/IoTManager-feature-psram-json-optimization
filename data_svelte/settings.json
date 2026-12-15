@@ -1,6 +1,6 @@
 {
-    "name": "ESP16s3_pcm5102",
-    "apssid": "ESP16s3_pcm5102",
+    "name": "ESP16s3_Modbus",
+    "apssid": "ESP16s3_Modbus",
     "appass": "",
     "routerssid": "mega",
     "routerpass": "11111111",
@@ -22,7 +22,7 @@
     "pinSDA": 0,
     "i2cFreq": 100000,
     "wg": "group1",
-    "debugTraceMsgTlgrm": 1,
+    "debugTraceMsgTlgrm": 0,
     "udps": 1,
     "settings_": "",
     "wifirep_apchanel": 7,

@@ -35,7 +35,123 @@
     },
     {
         "global": 0,
-        "name": "2. Таймер",
+        "name": "2. График",
+        "type": "Writing",
+        "subtype": "Loging",
+        "id": "log",
+        "widget": "chart2",
+        "page": "Графики",
+        "descr": "Температура",
+        "num": 2,
+        "int": 5,
+        "logid": "t",
+        "daysSave": 5,
+        "daysShow": 0,
+        "points": 300,
+        "moduleName": "Loging"
+    },
+    {
+        "global": 0,
+        "name": "3. График по событию",
+        "type": "Writing",
+        "subtype": "Loging",
+        "id": "log",
+        "widget": "chart2",
+        "page": "Графики",
+        "descr": "Температура",
+        "int": 0,
+        "num": 3,
+        "daysSave": 5,
+        "daysShow": 0,
+        "points": 300,
+        "moduleName": "Loging"
+    },
+    {
+        "global": 0,
+        "name": "4. График дневного расхода",
+        "type": "Writing",
+        "subtype": "LogingDaily",
+        "id": "log",
+        "widget": "chart3",
+        "page": "Графики",
+        "descr": "Температура",
+        "num": 4,
+        "int": 1,
+        "logid": "t",
+        "points": 365,
+        "telegram": 0,
+        "test": 0,
+        "btn-defvalue": 0,
+        "btn-reset": "nil",
+        "moduleName": "LogingDaily"
+    },
+    {
+        "global": 0,
+        "name": "5. График часового расхода",
+        "type": "Writing",
+        "subtype": "LogingHourly",
+        "id": "logh",
+        "widget": "chart3",
+        "page": "Графики",
+        "descr": "Расход в час",
+        "num": 5,
+        "int": 1,
+        "logid": "",
+        "points": 24,
+        "telegram": 0,
+        "test": 0,
+        "btn-defvalue": 0,
+        "btn-reset": "nil",
+        "moduleName": "LogingHourly"
+    },
+    {
+        "global": 0,
+        "name": "6. Math library",
+        "type": "Reading",
+        "subtype": "IoTMath",
+        "id": "math",
+        "widget": "anydataValue",
+        "page": "Математика",
+        "descr": "",
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ]
+        },
+        "num": 6,
+        "moduleName": "IoTMath"
+    },
+    {
+        "global": 0,
+        "name": "7. Время работы",
+        "type": "Writing",
+        "subtype": "Runtime",
+        "id": "runtime18",
+        "widget": "anydataMin",
+        "page": "Статистика",
+        "descr": "Общая наработка",
+        "int": 60,
+        "target": "rel4",
+        "needSave": 1,
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ],
+            "needSave": [
+                0,
+                1
+            ]
+        },
+        "num": 7,
+        "moduleName": "Runtime"
+    },
+    {
+        "global": 0,
+        "name": "8. Таймер",
         "type": "Writing",
         "subtype": "Timer",
         "id": "timer",
@@ -66,12 +182,12 @@
                 1
             ]
         },
-        "num": 2,
+        "num": 8,
         "moduleName": "Timer"
     },
     {
         "global": 0,
-        "name": "3. Свой сервер обновлений",
+        "name": "9. Свой сервер обновлений",
         "type": "Reading",
         "subtype": "UpdateServer",
         "id": "UpdateServer",
@@ -88,12 +204,12 @@
                 1
             ]
         },
-        "num": 3,
+        "num": 9,
         "moduleName": "UpdateServer"
     },
     {
         "global": 0,
-        "name": "4. Окно ввода числа (переменная)",
+        "name": "10. Окно ввода числа (переменная)",
         "type": "Reading",
         "subtype": "Variable",
         "id": "value",
@@ -124,12 +240,12 @@
                 3
             ]
         },
-        "num": 4,
+        "num": 10,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "5. Окно ввода времени",
+        "name": "11. Окно ввода времени",
         "type": "Reading",
         "subtype": "Variable",
         "id": "time",
@@ -150,12 +266,12 @@
                 1
             ]
         },
-        "num": 5,
+        "num": 11,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "6. Окно ввода даты",
+        "name": "12. Окно ввода даты",
         "type": "Reading",
         "subtype": "Variable",
         "id": "time",
@@ -176,12 +292,12 @@
                 1
             ]
         },
-        "num": 6,
+        "num": 12,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "7. Окно ввода текста",
+        "name": "13. Окно ввода текста",
         "type": "Reading",
         "subtype": "Variable",
         "id": "txt",
@@ -202,12 +318,12 @@
                 1
             ]
         },
-        "num": 7,
+        "num": 13,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "8. Вывод значения",
+        "name": "14. Вывод значения",
         "type": "Reading",
         "subtype": "Variable",
         "id": "vout",
@@ -238,12 +354,12 @@
                 3
             ]
         },
-        "num": 8,
+        "num": 14,
         "moduleName": "Variable"
     },
     {
         "global": 0,
-        "name": "9. Виртуальная кнопка",
+        "name": "15. Виртуальная кнопка",
         "type": "Reading",
         "subtype": "VButton",
         "id": "vbtn",
@@ -264,18 +380,132 @@
                 1
             ]
         },
-        "num": 9,
+        "num": 15,
         "moduleName": "VButton"
     },
     {
         "header": "sensors"
     },
     {
+        "global": 0,
+        "name": "16. ModbusClient",
+        "type": "Reading",
+        "subtype": "mbClient",
+        "id": "mbClient",
+        "widget": "anydata",
+        "page": "ModbusGroup",
+        "descr": "Ошибки на шине RS-485",
+        "RX": 18,
+        "TX": 17,
+        "DIR_PIN": "",
+        "baud": 9600,
+        "protocol": "SERIAL_8N1",
+        "debug": 0,
+        "order": 1,
+        "options": {
+            "global": [
+                0,
+                1
+            ],
+            "baud": [
+                "9600",
+                "115200"
+            ],
+            "protocol": [
+                "SERIAL_8N1",
+                "SERIAL_8N2"
+            ],
+            "debug": [
+                0,
+                1
+            ]
+        },
+        "num": 16,
+        "moduleName": "ModbusGroup"
+    },
+    {
+        "global": 0,
+        "name": "17. ModbusPoll",
+        "type": "Reading",
+        "subtype": "mbPoll",
+        "id": "meter_poll",
+        "widget": "anydataTmp",
+        "page": "ModbusGroup",
+        "descr": "Групповой опрос устройств",
+        "int": 2,
+        "addr": 1,
+        "func": "0x03",
+        "reg": "0x0000",
+        "count": 6,
+        "order": 1,
+        "options": {
+            "func": [
+                "0x01",
+                "0x02",
+                "0x03",
+                "0x04"
+            ]
+        },
+        "num": 17,
+        "moduleName": "ModbusGroup"
+    },
+    {
+        "global": 0,
+        "name": "18. ModbusSens",
+        "type": "Reading",
+        "subtype": "mbSens",
+        "id": "voltage",
+        "widget": "anydataTmp",
+        "page": "ModbusGroup",
+        "descr": "Виртуальный сенсор",
+        "parent": "meter_poll",
+        "offset": 0,
+        "count": 1,
+        "isFloat": 0,
+        "div": 10,
+        "plus": 0,
+        "round": 1,
+        "onlyOnChange": 0,
+        "order": 1,
+        "options": {
+            "div": [
+                1,
+                10,
+                100,
+                1000
+            ],
+            "round": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "needSave": [
+                0,
+                1
+            ],
+            "global": [
+                0,
+                1
+            ],
+            "onlyOnChange": [
+                0,
+                1
+            ],
+            "isFloat": [
+                0,
+                1
+            ]
+        },
+        "num": 18,
+        "moduleName": "ModbusGroup"
+    },
+    {
         "header": "executive_devices"
     },
     {
         "global": 0,
-        "name": "10. Кнопка подключенная к пину",
+        "name": "19. Кнопка подключенная к пину",
         "type": "Writing",
         "subtype": "ButtonIn",
         "id": "btn",
@@ -318,12 +548,12 @@
                 1
             ]
         },
-        "num": 10,
+        "num": 19,
         "moduleName": "ButtonIn"
     },
     {
         "global": 0,
-        "name": "11. Управление пином",
+        "name": "20. Управление пином",
         "type": "Writing",
         "subtype": "ButtonOut",
         "needSave": 0,
@@ -349,76 +579,12 @@
                 1
             ]
         },
-        "num": 11,
+        "num": 20,
         "moduleName": "ButtonOut"
     },
     {
         "global": 0,
-        "name": "12. Расширитель портов Mcp23017",
-        "type": "Reading",
-        "subtype": "Mcp23017",
-        "id": "Mcp",
-        "widget": "",
-        "page": "",
-        "descr": "",
-        "int": "0",
-        "addr": "0x20",
-        "index": 1,
-        "order": 1,
-        "options": {
-            "global": [
-                0,
-                1
-            ],
-            "addr": [
-                "0x20",
-                "0x21",
-                "0x22",
-                "0x23",
-                "0x24",
-                "0x25",
-                "0x26",
-                "0x27"
-            ],
-            "index": [
-                1,
-                2,
-                3,
-                4
-            ]
-        },
-        "num": 12,
-        "moduleName": "Mcp23017"
-    },
-    {
-        "global": 0,
-        "name": "13. I2S Radio",
-        "type": "Reading",
-        "subtype": "Radio5102",
-        "id": "pcm",
-        "widget": "",
-        "page": "Radio",
-        "descr": "",
-        "int": 1,
-        "pins": "15,16,21,-1",
-        "volume": 40,
-        "order": 1,
-        "options": {
-            "global": [
-                0,
-                1
-            ],
-            "needSave": [
-                0,
-                1
-            ]
-        },
-        "num": 13,
-        "moduleName": "Radio5102"
-    },
-    {
-        "global": 0,
-        "name": "14. Телеграм-Бот v2",
+        "name": "21. Телеграм-Бот v2",
         "type": "Writing",
         "subtype": "Telegram_v2",
         "id": "tg",
@@ -455,7 +621,7 @@
                 1
             ]
         },
-        "num": 14,
+        "num": 21,
         "moduleName": "Telegram_v2"
     },
     {
